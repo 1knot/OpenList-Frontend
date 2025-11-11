@@ -7,7 +7,11 @@ import { objStore, selectAll, State, toggleCheckbox, userCan } from "~/store"
 import { bus } from "~/utils"
 import { operations } from "./operations"
 import { IoMagnetOutline } from "solid-icons/io"
-import { AiOutlineCloudUpload, AiOutlineSetting } from "solid-icons/ai"
+import {
+  AiOutlineCloudUpload,
+  AiOutlineLink,
+  AiOutlineSetting,
+} from "solid-icons/ai"
 import { RiSystemRefreshLine } from "solid-icons/ri"
 import { usePath, useRouter } from "~/hooks"
 import { Motion } from "solid-motionone"
@@ -24,6 +28,7 @@ export const Right = () => {
   const isFolder = createMemo(() => objStore.state === State.Folder)
   const { refresh } = usePath()
   const { isShare } = useRouter()
+  const isBaiduNetdisk = createMemo(() => objStore.provider === "BaiduNetdisk")
   return (
     <Box
       class="left-toolbar-box"
@@ -114,6 +119,22 @@ export const Right = () => {
                 tips="upload"
                 onClick={() => {
                   bus.emit("tool", "upload")
+                }}
+              />
+            </Show>
+            <Show
+              when={
+                isFolder() &&
+                !isShare() &&
+                (userCan("write") || objStore.write) &&
+                isBaiduNetdisk()
+              }
+            >
+              <RightIcon
+                as={AiOutlineLink}
+                tips="baidu_save_share"
+                onClick={() => {
+                  bus.emit("tool", "baiduSaveShare")
                 }}
               />
             </Show>

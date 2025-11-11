@@ -112,6 +112,18 @@ export const fsRemoveEmptyDirectory = (src_dir: string): PEmptyResp => {
   return r.post("/fs/remove_empty_directory", { src_dir })
 }
 
+export const fsBaiduSaveShare = (
+  path: string,
+  share_url: string,
+  share_password?: string,
+): PEmptyResp => {
+  return r.post("/fs/baidu/save_share", {
+    path,
+    share_url,
+    share_password,
+  })
+}
+
 export const fsNewFile = (
   path: string,
   password: string,
